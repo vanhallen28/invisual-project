@@ -30,6 +30,7 @@ database dari nol.
 | 16 | `csp-reports.sql` | tabel `csp_reports` + fungsi `log_csp_report` (laporan Content-Security-Policy di menu Keamanan & Cadangan) |
 | 17 | `ad-settings.sql` | tabel `ad_settings` (menu "Iklan & Kode": AdSense, Meta Pixel, kode header/footer, posisi iklan, ads.txt) |
 | 18 | `cta-clicks.sql` | tabel `cta_clicks` (menu "Klik Start a Project": pencatat anonim klik tombol Start a project menuju portal) |
+| 19 | `page-views-duration.sql` | kolom `visitor` & `duration_s` pada `page_views` (bagian "Lama kunjungan" di menu Statistik) |
 
 ## Catatan
 - Tabel yang dibaca publik memakai RLS + kebijakan `for select using (true)`

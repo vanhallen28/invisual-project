@@ -9,12 +9,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { isAdmin } from "@/lib/admin-auth";
-import { sha256Hex } from "@/lib/admin-session";
 import { isCtaId, isCtaPlacement } from "@/lib/cta-types";
+import { BOT_UA as BOT, dailyVisitorId } from "@/lib/visitor-id";
 
 export const dynamic = "force-dynamic";
 
-const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|embedly|whatsapp/i;
 const done = () => new NextResponse(null, { status: 204 });
 
 function clean(v: unknown, re: RegExp, max: number): string | null {
@@ -73,9 +72,7 @@ export async function POST(req: NextRequest) {
             }
         }
 
-        const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(new Date());
-        const salt = process.env.ADMIN_SESSION_SECRET ?? "invisual";
-        const visitor = (await sha256Hex(`${ip}|${ua}|${day}|${salt}`)).slice(0, 10);
+        const visitor = await dailyVisitorId(ip, ua);
 
         const supabase = createAdminClient();
         await supabase.from("cta_clicks").insert({

@@ -1,0 +1,77 @@
+INVISUAL, update #61 (statistik lama kunjungan)
+
+YANG BARU
+Menu Statistik punya bagian baru "Lama kunjungan (30 hari)", tepat di bawah
+grafik 14 hari terakhir:
+  - Rata-rata lama kunjungan (plus median, yaitu nilai tengah yang tidak
+    terpengaruh segelintir orang yang membuka situs sangat lama).
+  - Waktu per halaman: rata-rata berapa lama satu halaman dilihat.
+  - Halaman per kunjungan: rata-rata berapa halaman dibuka dalam satu
+    kunjungan.
+  - Kunjungan terukur: jumlah kunjungan yang lamanya tercatat.
+  - Grafik rata-rata lama kunjungan per hari (14 hari).
+  - "Berapa lama orang bertahan": berapa persen kunjungan yang kurang dari
+    10 detik, 10 sampai 30 detik, sampai lebih dari 10 menit.
+  - "Halaman paling lama dilihat": halaman dengan rata-rata waktu baca
+    terlama. Klik untuk membuka detail halaman itu.
+Selain itu:
+  - Saat memilih periode tanggal, muncul rata-rata lama kunjungan untuk
+    periode itu.
+  - Di detail satu halaman, muncul rata-rata dan median lama halaman itu
+    dilihat.
+
+CARA MENGHITUNG
+  - Yang dihitung hanya waktu aktif: tab situs terbuka DAN sedang dilihat.
+    Tab yang ditinggal di belakang tidak dihitung.
+  - Bila tidak ada gerakan sama sekali (gulir, klik, ketik, sentuh, gerak
+    mouse) lebih dari 5 menit, hitungan berhenti sampai ada gerakan lagi.
+    Satu halaman maksimal dihitung 30 menit.
+  - Satu kunjungan = halaman-halaman yang dibuka orang yang sama tanpa jeda
+    lebih dari 30 menit (definisi yang sama dengan Google Analytics).
+  - Tetap anonim: tanpa cookie, tanpa menyimpan alamat IP. "Orang yang sama"
+    dikenali dari kode acak harian, sama seperti di menu Klik Start a
+    Project.
+  - Waktu Anda sendiri saat sedang login admin tidak dihitung.
+  - Kebijakan Privasi otomatis menyebut pencatatan lama halaman dilihat.
+
+PENTING: data lama kunjungan baru mulai terkumpul setelah update ini
+terpasang dan SQL dijalankan. Kunjungan sebelumnya tidak punya data lama,
+jadi angkanya akan makin akurat setelah beberapa hari.
+
+LANGKAH 1: SQL (sekali saja)
+  Supabase > SQL Editor > New query > tempel isi file
+  supabase/sql/page-views-duration.sql > Run.
+  Sebelum SQL dijalankan, jumlah kunjungan tetap tercatat seperti biasa;
+  bagian Lama kunjungan menampilkan pengingat kuning.
+
+LANGKAH 2: TERMINAL (Mac)
+  cd /path/ke/folder-proyek-invisual
+  unzip -o ~/Downloads/invisual-update-61.zip
+  git add -A
+  git commit -m "feat: statistik lama kunjungan di menu Statistik"
+  git push
+  Tidak perlu npm install.
+
+DIUJI
+  Dengan 2.646 kunjungan tiruan (778 kunjungan berdurasi) dan batas 1.000
+  baris seperti Supabase: semua angka (rata-rata, median, sebaran) cocok
+  dengan data yang dibuat. Di browser: 3 detik di Beranda tercatat 3 detik;
+  halaman yang dilihat 4 detik dengan tab tersembunyi 4 detik di tengahnya
+  tercatat 4 detik (bukan 8); kiriman palsu, bot, dan browser admin tidak
+  tercatat; tanpa SQL situs dan Statistik tetap normal; tampilan ponsel
+  rapi.
+
+FILE
+  src/components/analytics/page-view-tracker.tsx
+  src/app/api/track/route.ts
+  src/app/api/track/time/route.ts              (baru)
+  src/app/api/track-click/route.ts             (memakai kode pengunjung bersama)
+  src/lib/visitor-id.ts                        (baru)
+  src/lib/duration-stats.ts                    (baru)
+  src/app/admin/stats/page.tsx
+  src/app/admin/stats/duration-section.tsx     (baru)
+  src/app/privacy/page.tsx
+  supabase/sql/page-views-duration.sql         (baru, SQL #19)
+  supabase/sql/README.md
+  README.md
+  docs/updates/BACA-INI-update-61.txt

@@ -3,8 +3,10 @@ import { ChevronRight, X } from "lucide-react";
 import { AdminShell } from "../_components/admin-shell";
 import { getUnreadCount } from "@/lib/admin-unread";
 import { getViewStats, getRangeStats, getPathStats } from "@/lib/stats-server";
+import { getDurationStats, jktRangeIso } from "@/lib/duration-stats";
 import StatsControls from "./stats-controls";
 import StatsRange from "./stats-range";
+import { DurationForPage, DurationInline, DurationSection } from "./duration-section";
 
 export const dynamic = "force-dynamic";
 
@@ -32,10 +34,18 @@ export default async function StatsPage({
       ? sp.path
       : undefined;
 
-  const [stats, range, detail] = await Promise.all([
+  // Lama kunjungan: 30 hari terakhir, periode terpilih, dan satu halaman.
+  const nowMs = Date.now();
+  const last30 = { from: new Date(nowMs - 30 * 86400000).toISOString(), to: new Date(nowMs).toISOString() };
+  const picked = from && to ? jktRangeIso(from, to) : null;
+
+  const [stats, range, detail, dur, rangeDur, detailDur] = await Promise.all([
     getViewStats(),
     from && to ? getRangeStats(from, to) : Promise.resolve(null),
     pathParam ? getPathStats(pathParam, from, to) : Promise.resolve(null),
+    getDurationStats(last30, 14),
+    picked ? getDurationStats(picked) : Promise.resolve(null),
+    pathParam ? getDurationStats({ ...(picked ?? last30), path: pathParam }) : Promise.resolve(null),
   ]);
 
   const max = Math.max(1, ...stats.daily.map((d) => d.count));
@@ -89,6 +99,8 @@ export default async function StatsPage({
               </Link>
             </div>
           </div>
+
+          {detailDur && <DurationForPage d={detailDur} />}
 
           {detail.daily.length > 1 && (
             <div className="mb-6 flex h-32 items-stretch gap-1 border-b">
@@ -217,6 +229,8 @@ export default async function StatsPage({
             </p>
           </div>
 
+          {rangeDur && <DurationInline d={rangeDur} />}
+
           {range.daily.length > 1 && (
             <div className="mb-6 flex h-40 items-stretch gap-1 border-b">
               {range.daily.map((d) => (
@@ -341,6 +355,8 @@ export default async function StatsPage({
           </div>
         ))}
       </div>
+
+      <DurationSection d={dur} from={from} to={to} />
 
       <h2 className="text-sm uppercase tracking-wide text-muted-foreground mb-1">
         Halaman paling ramai (30 hari)

@@ -47,7 +47,8 @@ export default async function PrivacyPage() {
                         </li>
                         <li>
                             <span className="text-foreground">Data kunjungan anonim:</span>{" "}
-                            halaman yang dibuka dan waktunya, serta klik tombol
+                            halaman yang dibuka, waktunya, dan berapa lama
+                            halaman itu dilihat, serta klik tombol
                             &ldquo;Start a project&rdquo; (lokasi tombol, asal
                             kunjungan, jenis perangkat), untuk statistik internal.
                             Data ini tidak mengidentifikasi Anda secara pribadi dan
