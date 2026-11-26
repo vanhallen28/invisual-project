@@ -118,25 +118,25 @@ export default function HirePopup() {
         <aside
             ref={box}
             aria-label="Invisual is available for hire"
-            className={`fixed inset-x-4 bottom-4 z-40 mx-auto max-w-2xl rounded-xl bg-neutral-700/85 py-4 pl-4 pr-11 text-white shadow-2xl ring-1 ring-white/10 backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none sm:bottom-6 sm:py-5 sm:pl-6 sm:pr-14 ${
+            className={`fixed inset-x-4 bottom-4 z-40 mx-auto max-w-md rounded-xl bg-neutral-700/85 py-2.5 pl-3 pr-10 text-white shadow-xl ring-1 ring-white/10 backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none sm:bottom-5 ${
                 visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
             }`}
         >
-            <div className="flex items-center gap-3 sm:gap-5">
+            <div className="flex items-center gap-3">
                 <Image
                     src="/apple-icon.png"
                     alt=""
-                    width={64}
-                    height={64}
-                    className="h-11 w-11 shrink-0 rounded-full sm:h-16 sm:w-16"
+                    width={40}
+                    height={40}
+                    className="h-9 w-9 shrink-0 rounded-full sm:h-10 sm:w-10"
                 />
-                <p className="min-w-0 flex-1 text-sm font-semibold leading-snug sm:text-lg">
+                <p className="min-w-0 flex-1 text-[13px] font-semibold leading-snug sm:text-sm">
                     Invisual is available for hire
                 </p>
                 <StartProjectLink
                     placement="work_popup"
                     onClick={close}
-                    className="shrink-0 rounded-full bg-white px-4 py-2 text-sm font-semibold text-neutral-900 transition-colors hover:bg-neutral-200 sm:px-6 sm:py-2.5 sm:text-base"
+                    className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-neutral-900 transition-colors hover:bg-neutral-200 sm:px-4 sm:text-sm"
                 >
                     Hire Invisual
                 </StartProjectLink>
@@ -145,9 +145,9 @@ export default function HirePopup() {
                 type="button"
                 onClick={close}
                 aria-label="Close"
-                className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white sm:right-3 sm:top-3"
+                className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
             >
-                <X className="h-4 w-4 sm:h-5 sm:w-5" />
+                <X className="h-4 w-4" />
             </button>
         </aside>
     );

@@ -1,0 +1,26 @@
+INVISUAL, update #63 (popup "Hire Invisual" lebih kecil)
+
+PERUBAHAN
+Popup di halaman karya dibuat lebih ringkas:
+  - Lebar maksimal 448px (sebelumnya 672px).
+  - Tinggi sekitar 60px (sebelumnya sekitar 104px).
+  - Logo, teks, dan tombol "Hire Invisual" lebih kecil.
+  - Tanda x pindah ke tengah sisi kanan, sejajar dengan tombol.
+Cara kerja lain tidak berubah: muncul setelah menggulir atau 5 detik,
+tombol menuju portal.invisual.studio/start, klik tercatat sebagai
+"Popup Hire (halaman karya)" di menu Klik Start a Project.
+
+LANGKAH DI TERMINAL (Mac)
+  cd /path/ke/folder-proyek-invisual
+  unzip -o ~/Downloads/invisual-update-63.zip
+  git add -A
+  git commit -m "style: popup Hire Invisual lebih kecil"
+  git push
+  Tidak ada SQL, tidak perlu npm install.
+
+Untuk mencoba: buka salah satu karya di jendela Incognito/Private (popup
+yang sudah pernah ditutup tidak muncul lagi di jendela yang sama).
+
+FILE
+  src/components/common/hire-popup.tsx
+  docs/updates/BACA-INI-update-63.txt
