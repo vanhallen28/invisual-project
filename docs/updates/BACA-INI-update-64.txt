@@ -1,0 +1,35 @@
+INVISUAL, update #64 (popup "Hire Invisual" muncul di setiap proyek)
+
+PERUBAHAN ATURAN
+Sebelumnya: setelah popup ditutup (x) atau tombol "Hire Invisual" diklik,
+popup tidak muncul lagi di proyek mana pun sampai browser ditutup.
+
+Sekarang: popup muncul SETIAP kali pengunjung membuka halaman proyek di
+Works, termasuk:
+  - pindah ke proyek lain (misalnya lewat tautan proyek berikutnya),
+  - membuka lagi proyek yang tadi sudah dilihat,
+  - kembali dengan tombol Back dari portal setelah mengklik Hire Invisual.
+Tanda x hanya menyembunyikan popup di halaman yang sedang dibuka, supaya
+pengunjung bisa menikmati karya tanpa gangguan selama di halaman itu.
+
+Yang tetap sama: muncul setelah menggulir atau 5 detik, menunggu banner
+cookie dijawab, tombol menuju portal.invisual.studio/start, klik tercatat
+sebagai "Popup Hire (halaman karya)" di menu Klik Start a Project.
+
+LANGKAH DI TERMINAL (Mac)
+  cd /path/ke/folder-proyek-invisual
+  unzip -o ~/Downloads/invisual-update-64.zip
+  git add -A
+  git commit -m "feat: popup Hire Invisual muncul di setiap proyek"
+  git push
+  Tidak ada SQL, tidak perlu npm install.
+
+DIUJI
+  Buka proyek A, tutup popup: tidak muncul lagi di halaman itu. Pindah ke
+  proyek B: muncul. Back ke A: muncul. Buka ulang A: muncul. Klik Hire
+  Invisual lalu Back dari portal: muncul. Kembali ke A lewat tautan: muncul.
+
+FILE
+  src/components/common/hire-popup.tsx
+  src/app/works/[slug]/page.tsx
+  docs/updates/BACA-INI-update-64.txt

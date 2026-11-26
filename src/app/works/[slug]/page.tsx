@@ -104,7 +104,8 @@ export default async function WorkDetailRoute({
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
       />
       <WorkDetail work={work} nextWork={nextWork} />
-      <HirePopup />
+      {/* key: pindah ke karya lain = popup baru (muncul lagi) */}
+      <HirePopup key={slug} />
     </>
   );
 }

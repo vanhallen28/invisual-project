@@ -3,36 +3,41 @@
 // Muncul dari bawah setelah pengunjung menggulir sedikit atau 5 detik,
 // tombolnya menuju form portal (sama dengan "Start a project") dan kliknya
 // tercatat di admin "Klik Start a Project" sebagai "Popup Hire".
-// Ditutup sekali = tidak muncul lagi selama sesi browser itu.
+// Muncul di SETIAP kunjungan ke halaman karya (update #64): tanda x hanya
+// menyembunyikan untuk halaman yang sedang dibuka. Membuka karya lain, membuka
+// karya yang sama lagi, atau kembali (tombol Back) dari portal = muncul lagi.
 // Tidak tampil selama banner cookie masih terbuka, supaya tidak bertumpuk.
+// Dipasang dengan key={slug} di page.tsx supaya pindah karya = popup baru.
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import StartProjectLink from "@/components/analytics/start-project-link";
 import { getConsent } from "@/lib/consent";
 
-const CLOSED_KEY = "invisual_hire_popup_closed";
 const SHOW_AFTER_MS = 5000;
 const SHOW_AFTER_SCROLL = 300;
 // Tombol "kembali ke atas" (back-to-top.tsx): kanan 24px, lebar 44px.
 const BTT_ZONE = 24 + 44 + 8;
-
-function wasClosed(): boolean {
-    try {
-        return sessionStorage.getItem(CLOSED_KEY) === "1";
-    } catch {
-        return false;
-    }
-}
 
 export default function HirePopup() {
     const [mounted, setMounted] = useState(false); // ada di DOM
     const [visible, setVisible] = useState(false); // sudah meluncur masuk
     const box = useRef<HTMLElement>(null);
 
+    // Kembali ke halaman ini lewat tombol Back (halaman dipulihkan dari cache
+    // browser apa adanya): tampilkan lagi walau tadi sudah ditutup.
+    useEffect(() => {
+        const onPageShow = (e: PageTransitionEvent) => {
+            if (!e.persisted || getConsent() === null) return;
+            setMounted(true);
+            requestAnimationFrame(() => requestAnimationFrame(() => setVisible(true)));
+        };
+        window.addEventListener("pageshow", onPageShow);
+        return () => window.removeEventListener("pageshow", onPageShow);
+    }, []);
+
     // Tentukan kapan muncul.
     useEffect(() => {
-        if (wasClosed()) return;
         let timer: ReturnType<typeof setTimeout> | undefined;
         let shown = false;
 
@@ -102,12 +107,8 @@ export default function HirePopup() {
         return () => window.removeEventListener("keydown", onKey);
     }, [visible]);
 
+    // Hanya untuk halaman ini; kunjungan berikutnya popup muncul lagi.
     function close() {
-        try {
-            sessionStorage.setItem(CLOSED_KEY, "1");
-        } catch {
-            /* abaikan */
-        }
         setVisible(false);
         setTimeout(() => setMounted(false), 300);
     }
@@ -135,7 +136,6 @@ export default function HirePopup() {
                 </p>
                 <StartProjectLink
                     placement="work_popup"
-                    onClick={close}
                     className="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-neutral-900 transition-colors hover:bg-neutral-200 sm:px-4 sm:text-sm"
                 >
                     Hire Invisual
