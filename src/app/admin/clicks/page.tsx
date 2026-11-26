@@ -85,7 +85,8 @@ export default async function AdminClicksPage({ searchParams }: { searchParams: 
                     <MousePointerClick className="h-7 w-7 text-[#416fd8] dark:text-[#f65294]" /> Klik Start a Project
                 </h1>
                 <p className="mb-6 mt-1 text-sm text-muted-foreground">
-                    Setiap klik tombol <strong>Start a project</strong> (header, menu ponsel, halaman Contact) dicatat
+                    Setiap klik tombol <strong>Start a project</strong> (header, menu ponsel, halaman Contact) dan tombol{" "}
+                    <strong>Hire Invisual</strong> (popup di halaman karya) dicatat
                     sebelum pengunjung pindah ke{" "}
                     <a href={START_PROJECT_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline">
                         portal <ExternalLink className="h-3 w-3" />

@@ -1,0 +1,51 @@
+INVISUAL, update #62 (popup "Hire Invisual" di halaman karya)
+
+YANG BARU
+Di setiap halaman karya (contoh: invisual.studio/works/otoke-boy) muncul
+kotak kecil di bagian bawah layar:
+  [logo]  Invisual is available for hire      [ Hire Invisual ]   x
+
+  - Muncul setelah pengunjung mulai menggulir halaman, atau sendiri setelah
+    5 detik. Tidak langsung menutupi foto saat halaman baru dibuka.
+  - Tombol "Hire Invisual" membuka form di portal:
+      https://portal.invisual.studio/start
+    (tujuan yang sama dengan tombol "Start a project").
+  - Bisa ditutup dengan tanda x atau tombol Esc. Setelah ditutup, popup
+    tidak muncul lagi di karya lain selama browser itu belum ditutup, supaya
+    tidak mengganggu.
+  - Tidak muncul di Beranda, daftar Works, Blog, atau halaman lain.
+  - Selama banner cookie masih terbuka, popup menunggu sampai pengunjung
+    memilih Terima atau Tolak, supaya keduanya tidak bertumpuk.
+  - Di ponsel, tombol bulat "kembali ke atas" otomatis naik ke atas popup.
+  - Saat foto karya dibuka besar (lightbox), popup ada di belakangnya.
+
+MELIHAT HASILNYA
+Klik tombol "Hire Invisual" tercatat di menu admin "Klik Start a Project".
+Di bagian "Tombol yang diklik" akan muncul baris
+"Popup Hire (halaman karya)", lengkap dengan karya mana yang sedang dilihat
+pengunjung saat mengklik (kolom Halaman).
+
+LANGKAH DI TERMINAL (Mac)
+  cd /path/ke/folder-proyek-invisual
+  unzip -o ~/Downloads/invisual-update-62.zip
+  git add -A
+  git commit -m "feat: popup Hire Invisual di halaman karya"
+  git push
+  Tidak ada SQL, tidak perlu npm install.
+
+Untuk mencoba: buka salah satu karya di situs, gulir sedikit. Bila sebelumnya
+sudah menutup popup, buka di jendela Incognito/Private.
+
+DIUJI
+  Desktop dan ponsel: muncul setelah gulir atau 5 detik; tombol menuju
+  portal dan tercatat sebagai Popup Hire; ditutup tetap tertutup di karya
+  lain; menunggu banner cookie; tidak bertumpuk dengan tombol kembali ke
+  atas; tidak muncul di Beranda dan daftar Works.
+
+FILE
+  src/components/common/hire-popup.tsx         (baru)
+  src/components/common/back-to-top.tsx
+  src/app/works/[slug]/page.tsx
+  src/lib/cta-types.ts
+  src/app/admin/clicks/page.tsx
+  docs/updates/BACA-INI-update-62.txt

@@ -13,6 +13,7 @@ export const CTA_PLACEMENTS = {
     header: "Header (desktop)",
     menu_mobile: "Menu ponsel",
     contact: "Halaman Contact",
+    work_popup: "Popup Hire (halaman karya)",
 } as const;
 export type CtaPlacement = keyof typeof CTA_PLACEMENTS;
 

@@ -9,6 +9,7 @@ import { ogImage, pageMetadata, absoluteUrl, safeJsonLd } from "@/lib/seo";
 import { site } from "@/configs/site";
 import { getWorkFull, getWorksNav } from "@/lib/works-server";
 import { WorkDetail } from "./work-detail";
+import HirePopup from "@/components/common/hire-popup";
 
 // cache() menyatukan pemanggilan generateMetadata + komponen jadi satu query.
 const getWork = cache(getWorkFull);
@@ -103,6 +104,7 @@ export default async function WorkDetailRoute({
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
       />
       <WorkDetail work={work} nextWork={nextWork} />
+      <HirePopup />
     </>
   );
 }
